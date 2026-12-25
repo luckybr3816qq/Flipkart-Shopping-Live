@@ -1,0 +1,149 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flip Shopping</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+ background:#090a12;color:white;
+ font-family:Arial,sans-serif;text-align:center
+}
+header{
+ padding:22px;background:#151522;
+ border-bottom:1px solid #333
+}
+.logo{font-size:27px;font-weight:900;color:#ffca55}
+h1{margin:30px 0 10px}
+p{color:#aaa}
+.price{
+ display:inline-block;margin:20px;padding:13px 25px;
+ border:1px solid #ffca55;border-radius:30px;color:#ffca55
+}
+.card{
+ background:#171827;border:1px solid #39364d;
+ border-radius:16px;padding:24px;
+ width:90%;max-width:400px;margin:20px auto
+}
+.amount{font-size:36px;color:#ffca55;margin:15px}
+button{
+ padding:14px 25px;border:0;border-radius:30px;
+ background:linear-gradient(135deg,#ffda75,#ff9e28);
+ color:#17120a;font-weight:bold;font-size:16px;
+ cursor:pointer;margin-top:15px
+}
+input{
+ width:100%;padding:13px;margin-top:12px;
+ border-radius:9px;border:1px solid #444;
+ background:#0c0e19;color:white
+}
+.wheel{
+ width:min(85vw,340px);height:min(85vw,340px);
+ border-radius:50%;margin:25px auto;
+ border:8px solid #ffca55;
+ background:conic-gradient(
+ #f44336 0deg 30deg,#673ab7 30deg 60deg,
+ #2196f3 60deg 90deg,#009688 90deg 120deg,
+ #ff9800 120deg 150deg,#e91e63 150deg 180deg,
+ #3f51b5 180deg 210deg,#8bc34a 210deg 240deg,
+ #795548 240deg 270deg,#607d8b 270deg 300deg,
+ #c2185b 300deg 330deg,#455a64 330deg 360deg
+ );
+ display:flex;align-items:center;justify-content:center;
+ font-size:24px;font-weight:bold
+}
+#status{margin:15px;color:#ffca55}
+.small{font-size:12px;color:#888;margin-top:12px}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">FLIP SHOPPING 🛒</div>
+</header>
+
+<h1>SHOPPING COUPON</h1>
+<p>Get your fixed-price shopping coupon</p>
+
+<div class="card">
+ <h2>Shopping Coupon</h2>
+ <div class="amount">₹199</div>
+ <p>One fixed-price shopping coupon</p>
+ <button onclick="showPayment()">BUY COUPON ₹199</button>
+</div>
+
+<div class="card" id="payment" style="display:none">
+ <h2>UPI PAYMENT</h2>
+ <div class="amount">₹199</div>
+ <p>UPI ID: 8864970453@upi</p>
+ <button onclick="payUPI()">PAY ₹199 WITH UPI</button>
+ <p class="small">
+ Payment confirmation is not automatic.
+ Your order must be verified before the coupon is issued.
+ </p>
+</div>
+
+<div class="card">
+ <h2>Shopping Wheel Demo</h2>
+ <div class="wheel" id="wheel">FLIP</div>
+ <button onclick="spin()">FREE DEMO SPIN</button>
+ <p id="status">Try the demo wheel!</p>
+</div>
+
+<div class="card">
+ <h2>Popular Brands</h2>
+ <p>Nike • Adidas • Puma • Jordan</p>
+ <p>Reebok • Vans • Fila • Skechers</p>
+ <p>Asics • New Balance • Converse</p>
+</div>
+
+<script>
+const UPI_ID = "8864970453@upi";
+
+function showPayment(){
+ document.getElementById("payment").style.display="block";
+ document.getElementById("payment").scrollIntoView({
+  behavior:"smooth"
+ });
+}
+
+function payUPI(){
+ const url =
+ "upi://pay?pa="+encodeURIComponent(UPI_ID)+
+ "&pn="+encodeURIComponent("Flip Shopping")+
+ "&am=199&cu=INR"+
+ "&tn="+encodeURIComponent("Shopping Coupon");
+
+ window.location.href=url;
+}
+
+const brands=[
+ "NIKE","ADIDAS","PUMA","JORDAN",
+ "REEBOK","VANS","FILA","SKECHERS",
+ "ASICS","NEW BALANCE","CONVERSE"
+];
+
+function spin(){
+ const wheel=document.getElementById("wheel");
+ const status=document.getElementById("status");
+
+ wheel.style.transition="none";
+ wheel.style.transform="rotate(0deg)";
+
+ setTimeout(()=>{
+  wheel.style.transition="transform 4s ease-out";
+  wheel.style.transform="rotate(1800deg)";
+ },50);
+
+ setTimeout(()=>{
+  const brand=brands[Math.floor(Math.random()*brands.length)];
+  wheel.textContent=brand;
+  status.textContent="Demo selection: "+brand;
+ },4100);
+}
+</script>
+
+</body>
+</html>
